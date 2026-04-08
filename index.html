@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HoldDown | Surf Breath Training</title>
+    <meta
+      name="description"
+      content="HoldDown is a surf-specific breath training app that helps surfers stay calm, recover faster, and build confidence for wipeouts and hold-downs."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">Surf breath training</p>
+          <h1>Train for the moment the ocean gets loud.</h1>
+          <p class="hero__lede">
+            HoldDown helps surfers build composure for wipeouts, recovery windows,
+            and heavy-surf confidence with dry-land-first breath practice.
+          </p>
+          <div class="hero__actions">
+            <button class="button button--primary" data-nav-target="onboarding">
+              Start assessment
+            </button>
+            <button class="button button--ghost" data-nav-target="simulation">
+              Try hold-down mode
+            </button>
+          </div>
+        </div>
+        <section class="hero__card glass">
+          <div class="hero__metric">
+            <span>Today's focus</span>
+            <strong id="focus-title">Recovery Between Sets</strong>
+          </div>
+          <div class="hero__session-ring">
+            <div class="ring">
+              <span id="ring-label">3:00</span>
+            </div>
+            <p>Mobile-first guided drills with cues for calm under pressure.</p>
+          </div>
+        </section>
+      </header>
+
+      <nav class="tabs glass" aria-label="Main navigation">
+        <button class="tab is-active" data-screen="home">Home</button>
+        <button class="tab" data-screen="onboarding">Assessment</button>
+        <button class="tab" data-screen="training">Training</button>
+        <button class="tab" data-screen="simulation">Simulation</button>
+        <button class="tab" data-screen="progress">Progress</button>
+        <button class="tab" data-screen="settings">Settings</button>
+        <button class="tab" data-screen="safety">Safety</button>
+      </nav>
+
+      <main>
+        <section class="screen is-active" id="screen-home">
+          <div class="grid grid--two">
+            <article class="panel panel--feature">
+              <p class="eyebrow">Core promise</p>
+              <h2>More calm, not just longer holds.</h2>
+              <p>
+                This MVP focuses on composure under surf stress: downshifting the
+                nervous system, recovering quickly, and training the gap between
+                discomfort and panic.
+              </p>
+              <div class="chips" id="goal-chips"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel__header">
+                <div>
+                  <p class="eyebrow">Today’s training</p>
+                  <h3 id="today-plan-title">Beginner Calm Set</h3>
+                </div>
+                <span class="pill" id="today-plan-duration">9 min</span>
+              </div>
+              <p id="today-plan-description">
+                Build an easy baseline with recovery breathing, one short hold, and
+                a guided reset.
+              </p>
+              <button class="button button--primary" data-nav-target="training">
+                Open workout
+              </button>
+            </article>
+          </div>
+
+          <div class="grid grid--three">
+            <article class="panel">
+              <p class="eyebrow">Track</p>
+              <h3 id="home-track">Beginner</h3>
+              <p id="home-track-copy">
+                Focused on staying relaxed after wipeouts and building confidence in
+                chest-high to overhead surf.
+              </p>
+            </article>
+            <article class="panel">
+              <p class="eyebrow">Comfort hold</p>
+              <h3 id="home-hold">0:45</h3>
+              <p>Used to tune session intensity and keep early training safe.</p>
+            </article>
+            <article class="panel">
+              <p class="eyebrow">Confidence</p>
+              <h3 id="home-confidence">6 / 10</h3>
+              <p>Self-reported confidence after wipeouts, updated over time.</p>
+            </article>
+          </div>
+
+          <div class="grid grid--two">
+            <article class="panel">
+              <div class="panel__header">
+                <div>
+                  <p class="eyebrow">Assessment summary</p>
+                  <h3 id="plan-headline">Built for calmer overhead sessions</h3>
+                </div>
+                <span class="pill" id="plan-badge">Moderate</span>
+              </div>
+              <p id="plan-copy">
+                Your current setup leans toward recovery work and confidence under
+                pressure.
+              </p>
+              <div class="chips" id="plan-chips"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel__header">
+                <div>
+                  <p class="eyebrow">Recent activity</p>
+                  <h3>Training history</h3>
+                </div>
+                <span class="pill" id="history-count">0 sessions</span>
+              </div>
+              <div class="stack" id="history-preview"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-onboarding">
+          <article class="panel panel--wide">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Onboarding quiz</p>
+                <h2>Build your surf-specific training path.</h2>
+              </div>
+              <span class="pill">MVP assessment</span>
+            </div>
+
+            <form id="assessment-form" class="form">
+              <label>
+                Experience level
+                <select name="experience">
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </label>
+
+              <label>
+                Typical wave size
+                <select name="waveSize">
+                  <option value="small">Waist to chest high</option>
+                  <option value="overhead">Overhead</option>
+                  <option value="heavy">Double overhead and heavier</option>
+                </select>
+              </label>
+
+              <label>
+                Confidence after wipeouts
+                <input name="confidence" type="range" min="1" max="10" value="6" />
+              </label>
+
+              <label>
+                Comfortable dry-land breath hold
+                <select name="hold">
+                  <option value="45">About 45 seconds</option>
+                  <option value="60">About 1 minute</option>
+                  <option value="90">About 1:30</option>
+                  <option value="120">2 minutes or more</option>
+                </select>
+              </label>
+
+              <label>
+                Main goal
+                <select name="goal">
+                  <option value="calm">Stay calmer in overhead surf</option>
+                  <option value="recovery">Improve recovery between sets</option>
+                  <option value="bigger">Prepare for bigger days</option>
+                </select>
+              </label>
+
+              <button class="button button--primary" type="submit">
+                Save assessment
+              </button>
+            </form>
+          </article>
+        </section>
+
+        <section class="screen" id="screen-training">
+          <div class="grid grid--two">
+            <article class="panel panel--feature">
+              <div class="panel__header">
+                <div>
+                  <p class="eyebrow">Guided session</p>
+                  <h2 id="session-title">Recovery Between Sets</h2>
+                </div>
+                <span class="pill" id="session-length">3 min</span>
+              </div>
+              <p id="session-instructions">
+                Inhale for 4, exhale for 6, then settle into a short relaxed hold.
+              </p>
+              <div class="session-display">
+                <div class="session-display__time" id="session-time">03:00</div>
+                <div class="session-display__phase" id="session-phase">Ready</div>
+              </div>
+              <div class="hero__actions">
+                <button class="button button--primary" id="start-session">
+                  Start session
+                </button>
+                <button class="button button--ghost" id="reset-session">
+                  Reset
+                </button>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel__header">
+                <div>
+                  <p class="eyebrow">Tracks</p>
+                  <h3>Choose your training flow</h3>
+                </div>
+                <span class="pill" id="audio-status">Audio on</span>
+              </div>
+              <div class="stack" id="track-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-simulation">
+          <div class="grid grid--two">
+            <article class="panel panel--feature">
+              <div class="panel__header">
+                <div>
+                  <p class="eyebrow">Signature mode</p>
+                  <h2>Hold-down simulation</h2>
+                </div>
+                <span class="pill">Audio + haptics ready</span>
+              </div>
+              <p id="simulation-description">
+                Simulate a one-wave hold-down with guided turbulence, surface
+                recovery, and a next-wave reset.
+              </p>
+              <div class="session-display session-display--storm">
+                <div class="session-display__time" id="simulation-time">01:30</div>
+                <div class="session-display__phase" id="simulation-phase">Ready</div>
+              </div>
+              <div class="hero__actions">
+                <button class="button button--primary" id="start-simulation">
+                  Run simulation
+                </button>
+                <button class="button button--ghost" id="reset-simulation">
+                  Reset
+                </button>
+              </div>
+            </article>
+
+            <article class="panel">
+              <p class="eyebrow">Scenarios</p>
+              <div class="stack" id="simulation-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-progress">
+          <div class="grid grid--three">
+            <article class="panel">
+              <p class="eyebrow">Longest hold</p>
+              <h2 id="stat-longest">1:32</h2>
+            </article>
+            <article class="panel">
+              <p class="eyebrow">Recovery score</p>
+              <h2 id="stat-recovery">78%</h2>
+            </article>
+            <article class="panel">
+              <p class="eyebrow">Streak</p>
+              <h2 id="stat-streak">4 days</h2>
+            </article>
+          </div>
+
+          <article class="panel panel--wide">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Confidence trend</p>
+                <h2>Readiness for bigger surf</h2>
+              </div>
+              <span class="pill" id="readiness-pill">Moderate</span>
+            </div>
+            <div class="bars" id="confidence-bars" aria-label="Confidence chart"></div>
+          </article>
+
+          <article class="panel panel--wide">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Session history</p>
+                <h2>Recent reps</h2>
+              </div>
+              <span class="pill" id="history-total">0 logged</span>
+            </div>
+            <div class="stack" id="history-list"></div>
+          </article>
+        </section>
+
+        <section class="screen" id="screen-settings">
+          <article class="panel panel--wide">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Month 1 polish</p>
+                <h2>Session preferences</h2>
+              </div>
+              <span class="pill">Stored on device</span>
+            </div>
+            <div class="settings-grid">
+              <button class="toggle-card" id="toggle-audio" type="button">
+                <span class="toggle-card__label">Guided audio</span>
+                <strong id="toggle-audio-value">On</strong>
+                <p>Uses browser voice cues first, then falls back to tones.</p>
+              </button>
+              <button class="toggle-card" id="toggle-haptics" type="button">
+                <span class="toggle-card__label">Haptics</span>
+                <strong id="toggle-haptics-value">On</strong>
+                <p>Pulse at phase changes on supported mobile devices.</p>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <section class="screen" id="screen-safety">
+          <article class="panel panel--wide">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Safety first</p>
+                <h2>Dry-land-first. Never solo in water.</h2>
+              </div>
+              <span class="pill pill--warn">Required reading</span>
+            </div>
+            <div class="safety-list">
+              <div>
+                <h3>Never train breath holds in water alone.</h3>
+                <p>
+                  This app is for dry-land education and training. Blackout risk is
+                  real, especially when people chase numbers.
+                </p>
+              </div>
+              <div>
+                <h3>Separate urge from danger.</h3>
+                <p>
+                  The goal is controlled composure, not pushing to extremes.
+                  Sessions in this MVP stay conservative by design.
+                </p>
+              </div>
+              <div>
+                <h3>Train for surf reality.</h3>
+                <p>
+                  Most surfers need a calmer mind, faster recovery, and better
+                  decision-making after turbulence, not freediving performance.
+                </p>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
